@@ -1,4 +1,4 @@
-[11/30/2026 10:16 PM] . .: <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -38,7 +38,7 @@ button:active{transform:scale(.93)}
 .vis{font-size:clamp(40px,10vmin,100px);line-height:1.15;word-break:break-all}
 .txt{font-size:clamp(20px,4.4vmin,38px);font-weight:bold}
 .rep{background:#00acc1;font-size:clamp(16px,3.2vmin,26px);padding:1vh 4vw;border-radius:40px;box-shadow:0 5px 0 #007c91}
-[11/30/2026 10:16 PM] . .: #choices{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2.2vmin;min-height:30vh}
+#choices{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2.2vmin;min-height:30vh}
 .ch{display:flex;align-items:center;justify-content:center;width:clamp(84px,19vmin,160px);height:clamp(96px,21vmin,175px);font-size:clamp(32px,8.5vmin,70px);font-weight:bold;color:#fff;position:relative;transition:opacity .3s,transform .3s}
 .ch.off{opacity:.25;pointer-events:none}
 .balloons .ch{border-radius:50% 50% 48% 48%;box-shadow:inset -10px -12px 0 #0002;animation:float 2.6s ease-in-out infinite}
@@ -91,7 +91,8 @@ button:active{transform:scale(.93)}
   <div id="grid"></div>
   <button class="rep" onclick="say(lastSay)">🔊 استمع مرة أخرى</button>
 </div>
-[11/30/2026 10:16 PM] . .: <div class="scr" id="play">
+
+<div class="scr" id="play">
   <div class="bar">
     <button onclick="go('menu')">⬅</button>
     <span class="sc">⭐ <span id="sS">0</span></span>
@@ -119,7 +120,6 @@ button:active{transform:scale(.93)}
 </div>
 
 <script>
-/* ========== البيانات: [الحرف, اسمه, "إيموجي:كلمة,..."] ========== */
 const AR=[
 ["أ","ألف","🐰:أرنب,🦁:أسد,🍍:أناناس"],
 ["ب","باء","🦆:بطة,🐄:بقرة,🎈:بالون"],
@@ -163,11 +163,10 @@ const D=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const MODES=["balloons","stars","feed","treasure"];
 const PRAISE=["أحسنت يا نفيسة","ممتاز","برافو","رائع جدا"];
 
-/* ========== الصوت (Web Audio) ========== */
 let AC,muted=false,stars=0,tre=0,sec="ar",round=0,locked=false,cur=null,recent=[],lastSay=[],mode="balloons";
 const $=s=>document.querySelector(s);
 const r=n=>Math.floor(Math.random()*n);
-function ac(){try{AC=ACnew(window.AudioContextwindow.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}}
+function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}}
 function tone(f,d,t="sine",at=0,v=.15){
   if(muted||!AC)return;
   try{const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+at;
@@ -176,15 +175,13 @@ function tone(f,d,t="sine",at=0,v=.15){
 }
 const SFX={
   start:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.28,"triangle",i*.12)),
-[11/30/2026 10:16 PM] . .: ok:()=>[659,784,988,1319,1568].forEach((f,i)=>tone(f,.3,"sine",i*.08,.2)),
+  ok:()=>[659,784,988,1319,1568].forEach((f,i)=>tone(f,.3,"sine",i*.08,.2)),
   no:()=>{tone(330,.25,"sine",0,.07);tone(262,.35,"sine",.18,.07)},
   pop:()=>{tone(900,.07,"square",0,.05);tone(500,.1,"sine",.03,.1)}
 };
-/* مكان لربط ملفات صوتية لاحقا: ضع المسار هنا مثل {ok:"sounds/ok.mp3"} */
 const FILES={};
 function playFile(k){if(muted||!FILES[k])return false;try{new Audio(FILES[k]).play();return true}catch(e){return false}}
 
-/* ========== النطق ========== */
 function say(list){
   lastSay=list;
   if(muted||!("speechSynthesis" in window))return;
@@ -206,15 +203,13 @@ function mute(){
   if(muted){try{speechSynthesis.cancel()}catch(e){}}
 }
 
-/* ========== التنقل ========== */
 function go(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id))}
 $("#startBtn").onclick=()=>{
   ac();SFX.start();
   say([["أهلا بك! أنا نفيسة. هيا نتعلم معا","ar"]]);
-  setTimeout(()=>go("menu"),1800);
+  setTimeout(()=>go("menu"),1200);
 };
 
-/* ========== شاشة التعلّم ========== */
 function openLearn(l){
   sec=l;const L=l==="ar"?AR:EN,g=$("#grid");
   g.innerHTML="";$("#panel").innerHTML='<div class="big-l">'+(l==="ar"?"أ":"A")+'</div>';
@@ -233,7 +228,6 @@ function showL(i,b){
   say([[sec==="ar"?"حرف "+x[1]:x[1],sec==="ar"?"ar":"en-US"],...x[2].map(w=>[w[1],lg])]);
 }
 
-/* ========== توليد الأسئلة ========== */
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=r(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function mk(){
   if(sec==="n"){
@@ -257,7 +251,6 @@ function mk(){
 function gen(){let q;for(let k=0;k<30;k++){q=mk();if(!recent.includes(q.id))break}
   recent.push(q.id);recent=recent.slice(-6);return q}
 
-/* ========== اللعب ========== */
 function startPlay(s){
   ac();sec=s;round=0;recent=[];stars=0;tre=0;
   $("#sS").textContent=D(0);$("#sT").textContent=D(0);go("play");next();
@@ -266,7 +259,7 @@ function next(){
   if(round>=10)return end();
   locked=false;cur=gen();mode=MODES[round%4];
   $("#vis").textContent=cur.vis;$("#txt").textContent=cur.txt;
-[11/30/2026 10:16 PM] . .: const c=$("#choices");c.className=mode;c.innerHTML="";
+  const c=$("#choices");c.className=mode;c.innerHTML="";
   cur.opts.forEach(o=>{
     const d=document.createElement("div");d.className="ch";d.textContent=o.l;
     d.onclick=()=>pick(d,o);c.appendChild(d);
@@ -275,7 +268,7 @@ function next(){
   say(cur.say);
 }
 function nafAnim(id,cls,ms){
-  const n=$(id);n.classList.remove("jump","shake");void n.offsetWidth;n.classList.add(cls);
+  const n=$(id);if(!n)return;n.classList.remove(cls);void n.offsetWidth;n.classList.add(cls);
   setTimeout(()=>n.classList.remove(cls),ms);
 }
 function burst(id){
