@@ -1,0 +1,321 @@
+[11/30/2026 10:16 PM] . .: <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>تعلم مع نفيسة</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation;font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:#fff6e0;color:#4a2c6b}
+body{background:radial-gradient(circle at 20% 15%,#ffe3f1 0,transparent 40%),radial-gradient(circle at 85% 80%,#d9f3ff 0,transparent 45%),#fff6e0}
+.scr{display:none;position:absolute;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center}
+.scr.on{display:flex}
+h1{margin:0;font-size:clamp(34px,8vmin,72px);color:#c2185b;text-shadow:3px 3px 0 #fff,5px 5px 0 #ffd166}
+.naf{height:min(50vh,460px);mix-blend-mode:multiply;transform-origin:50% 100%;animation:idle 3.2s ease-in-out infinite;pointer-events:none}
+.naf.wave{animation:wave 1.1s ease-in-out infinite}
+.naf.jump{animation:jump .8s ease-out}
+.naf.shake{animation:shake .6s ease-in-out}
+@keyframes idle{0%,100%{transform:scale(1,1) rotate(-1.5deg)}50%{transform:scale(1.02,1.035) rotate(1.5deg)}}
+@keyframes wave{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-12px)}}
+@keyframes jump{0%{transform:translateY(0)}30%{transform:translateY(-9vh) scale(1.05)}55%{transform:translateY(0) scale(1.03,.96)}75%{transform:translateY(-3vh)}100%{transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(3deg)}}
+button{font-family:inherit;cursor:pointer;border:0;color:#fff;font-weight:bold;transition:transform .12s}
+button:active{transform:scale(.93)}
+.big{font-size:clamp(30px,7vmin,60px);padding:1.6vh 9vw;border-radius:60px;background:linear-gradient(#ff7aa8,#e91e63);box-shadow:0 8px 0 #a3134a,0 14px 20px #0003;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2vmin;width:min(900px,92vw)}
+.menu button{font-size:clamp(20px,4.4vmin,34px);padding:2.4vh 1vw;border-radius:26px;box-shadow:0 6px 0 #0003}
+.c1{background:#e91e63}.c2{background:#ff9800}.c3{background:#2196f3}.c4{background:#4caf50}.c5{background:#9c27b0}
+.bar{position:absolute;top:calc(env(safe-area-inset-top) + 8px);left:8px;right:8px;display:flex;align-items:center;gap:8px;z-index:5}
+.bar button{width:clamp(44px,8vmin,64px);height:clamp(44px,8vmin,64px);border-radius:50%;background:#7e57c2;font-size:clamp(20px,4vmin,30px);flex:none}
+.sc{background:#fff;border-radius:30px;padding:4px 14px;font-weight:bold;font-size:clamp(18px,3.6vmin,30px);box-shadow:0 3px 0 #0002;white-space:nowrap}
+.pg{flex:1;height:16px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:inset 0 2px 4px #0003}
+.pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd166,#ff6f91);transition:width .5s}
+#play{padding-top:calc(env(safe-area-inset-top) + 70px)}
+.main{display:flex;align-items:center;justify-content:center;gap:3vw;width:100%;flex:1;min-height:0;padding:0 2vw}
+.main .naf{height:min(62vh,520px)}
+.qa{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5vh;min-width:0;height:100%}
+.vis{font-size:clamp(40px,10vmin,100px);line-height:1.15;word-break:break-all}
+.txt{font-size:clamp(20px,4.4vmin,38px);font-weight:bold}
+.rep{background:#00acc1;font-size:clamp(16px,3.2vmin,26px);padding:1vh 4vw;border-radius:40px;box-shadow:0 5px 0 #007c91}
+[11/30/2026 10:16 PM] . .: #choices{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2.2vmin;min-height:30vh}
+.ch{display:flex;align-items:center;justify-content:center;width:clamp(84px,19vmin,160px);height:clamp(96px,21vmin,175px);font-size:clamp(32px,8.5vmin,70px);font-weight:bold;color:#fff;position:relative;transition:opacity .3s,transform .3s}
+.ch.off{opacity:.25;pointer-events:none}
+.balloons .ch{border-radius:50% 50% 48% 48%;box-shadow:inset -10px -12px 0 #0002;animation:float 2.6s ease-in-out infinite}
+.balloons .ch::after{content:"";position:absolute;bottom:-22px;left:50%;width:2px;height:22px;background:#777}
+.balloons .ch:nth-child(1){background:#f44336}.balloons .ch:nth-child(2){background:#2196f3;animation-delay:.5s}.balloons .ch:nth-child(3){background:#4caf50;animation-delay:1s}.balloons .ch:nth-child(4){background:#ff9800;animation-delay:1.5s}
+@keyframes float{50%{transform:translateY(-14px)}}
+.stars .ch{background:#ffd600;color:#7a4b00;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);padding-top:14%;animation:twinkle 1.8s infinite}
+.stars .ch:nth-child(even){animation-delay:.6s}
+@keyframes twinkle{50%{filter:brightness(1.2) drop-shadow(0 0 8px #fff);transform:scale(1.07)}}
+.feed .ch{background:#fff;border:8px solid #ff8a65;border-radius:50%;color:#d84315;box-shadow:0 8px 0 #0002;width:clamp(90px,19vmin,160px);height:clamp(90px,19vmin,160px)}
+.treasure .ch{background:linear-gradient(#a1662f,#7b4a1d);border:6px solid #ffc107;border-radius:18px 18px 10px 10px;box-shadow:0 8px 0 #0003}
+.treasure .ch::before{content:"";position:absolute;top:0;left:0;right:0;height:30%;border-bottom:5px solid #ffc107}
+.pop{animation:pop .45s forwards!important}
+@keyframes pop{40%{transform:scale(1.35)}100%{transform:scale(1.8);opacity:0}}
+.sp{position:fixed;font-size:30px;pointer-events:none;z-index:20;animation:sp 1s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--x),var(--y)) rotate(360deg) scale(.4);opacity:0}}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(56px,11vmin,90px),1fr));gap:1.2vmin;width:min(900px,94vw);max-height:42vh;overflow:auto;padding:6px}
+#grid button{font-size:clamp(26px,6vmin,46px);padding:1vh 0;border-radius:16px;background:#7e57c2;box-shadow:0 4px 0 #0003}
+#grid button.sel{background:#e91e63}
+#panel{display:flex;gap:2vmin;align-items:center;justify-content:center;flex-wrap:wrap;min-height:26vh;width:94vw}
+.big-l{font-size:clamp(70px,20vmin,170px);color:#e91e63;font-weight:bold;line-height:1}
+.w{background:#fff;border-radius:24px;padding:1.2vh 2vw;box-shadow:0 5px 0 #0002;font-size:clamp(20px,4.4vmin,36px);color:#4a2c6b}
+.w b{display:block;font-size:clamp(40px,9vmin,80px)}
+</style>
+</head>
+<body>
+
+<div class="scr on" id="start">
+  <h1>تعلم مع نفيسة</h1>
+  <img class="naf wave" id="nafS" src="nafisa.jpg" alt="نفيسة">
+  <button class="big" id="startBtn">ستارت</button>
+</div>
+
+<div class="scr" id="menu">
+  <div class="bar"><button onclick="go('start')">🏠</button><span class="pg" style="visibility:hidden"></span><button class="mu" onclick="mute()">🔊</button></div>
+  <h1 style="font-size:clamp(28px,6vmin,52px)">ماذا نلعب اليوم؟</h1>
+  <div class="menu">
+    <button class="c1" onclick="openLearn('ar')">📖 تعلّم الحروف العربية</button>
+    <button class="c2" onclick="startPlay('ar')">🎈 العب بالحروف العربية</button>
+    <button class="c3" onclick="openLearn('en')">🔤 تعلّم الإنجليزية ABC</button>
+    <button class="c4" onclick="startPlay('en')">⭐ العب بالإنجليزية</button>
+    <button class="c5" onclick="startPlay('n')">➕ الأرقام والجمع والطرح</button>
+  </div>
+</div>
+
+<div class="scr" id="learn">
+  <div class="bar"><button onclick="go('menu')">⬅</button><span class="pg" style="visibility:hidden"></span><button class="mu" onclick="mute()">🔊</button></div>
+  <div style="height:56px"></div>
+  <div id="panel"></div>
+  <div id="grid"></div>
+  <button class="rep" onclick="say(lastSay)">🔊 استمع مرة أخرى</button>
+</div>
+[11/30/2026 10:16 PM] . .: <div class="scr" id="play">
+  <div class="bar">
+    <button onclick="go('menu')">⬅</button>
+    <span class="sc">⭐ <span id="sS">0</span></span>
+    <span class="sc">💎 <span id="sT">0</span></span>
+    <span class="pg"><i id="pb"></i></span>
+    <button class="mu" onclick="mute()">🔊</button>
+  </div>
+  <div class="main">
+    <img class="naf" id="naf2" src="nafisa.jpg" alt="نفيسة">
+    <div class="qa">
+      <div class="vis" id="vis"></div>
+      <div class="txt" id="txt"></div>
+      <button class="rep" onclick="say(cur.say)">🔊 استمع مرة أخرى</button>
+      <div id="choices"></div>
+    </div>
+  </div>
+</div>
+
+<div class="scr" id="end">
+  <h1>أحسنت يا بطلة! 🎉</h1>
+  <img class="naf jump" id="naf3" src="nafisa.jpg" alt="نفيسة" style="height:min(45vh,420px)">
+  <div class="txt" id="endTxt"></div>
+  <button class="big" onclick="startPlay(sec)">العب مرة أخرى</button>
+  <button class="rep" onclick="go('menu')">القائمة</button>
+</div>
+
+<script>
+/* ========== البيانات: [الحرف, اسمه, "إيموجي:كلمة,..."] ========== */
+const AR=[
+["أ","ألف","🐰:أرنب,🦁:أسد,🍍:أناناس"],
+["ب","باء","🦆:بطة,🐄:بقرة,🎈:بالون"],
+["ت","تاء","🍎:تفاح,🐊:تمساح,📞:تلفون"],
+["ث","ثاء","🦊:ثعلب,🐍:ثعبان,🧄:ثوم"],
+["ج","جيم","🐪:جمل,🥕:جزر,🧥:جاكيت"],
+["ح","حاء","🐴:حصان,🥛:حليب,🎒:حقيبة"],
+["خ","خاء","🐑:خروف,🥒:خيار,🍞:خبز"],
+["د","دال","🐻:دب,🐔:دجاجة,🚲:دراجة"],
+["ذ","ذال","🌽:ذرة,🐺:ذئب,🪰:ذبابة"],
+["ر","راء","🔴:رمان,📻:راديو,🎨:رسم"],
+["ز","زاي","🌸:زهرة,🦒:زرافة,🫒:زيتون"],
+["س","سين","🐟:سمكة,🚗:سيارة,🚢:سفينة"],
+["ش","شين","☀️:شمس,🌳:شجرة,🕯️:شمعة"],
+["ص","صاد","🚀:صاروخ,🦅:صقر,🧼:صابون"],
+["ض","ضاد","🐸:ضفدع,☁️:ضباب,💡:ضوء"],
+["ط","طاء","🐦:طائر,🍅:طماطم,✈️:طائرة"],
+["ظ","ظاء","🦌:ظبي,✉️:ظرف,💅:ظفر"],
+["ع","عين","🍇:عنب,🐦:عصفور,🕷️:عنكبوت"],
+["غ","غين","☁️:غيمة,🐦‍⬛:غراب,🧺:غسالة"],
+["ف","فاء","🍓:فراولة,🐘:فيل,🍄:فطر"],
+["ق","قاف","🐒:قرد,🌙:قمر,🐱:قطة"],
+["ك","كاف","📖:كتاب,⚽:كرة,🐕:كلب"],
+["ل","لام","🍋:ليمون,👅:لسان,🧸:لعبة"],
+["م","ميم","🍌:موز,🏫:مدرسة,🔑:مفتاح"],
+["ن","نون","⭐:نجمة,🐝:نحلة,🐯:نمر"],
+["ه","هاء","🌙:هلال,🎁:هدية,📱:هاتف"],
+["و","واو","🌹:وردة,🧒:ولد,🦆:وزة"],
+["ي","ياء","✋:يد,🕊️:يمامة,🛥️:يخت"]
+];
+const EN=[
+["A","A","🍎:Apple"],["B","B","⚽:Ball"],["C","C","🐱:Cat"],["D","D","🐶:Dog"],["E","E","🥚:Egg"],
+["F","F","🐟:Fish"],["G","G","🍇:Grapes"],["H","H","🎩:Hat"],["I","I","🍦:Ice cream"],["J","J","🧃:Juice"],
+["K","K","🪁:Kite"],["L","L","🦁:Lion"],["M","M","🌙:Moon"],["N","N","👃:Nose"],["O","O","🍊:Orange"],
+["P","P","🍕:Pizza"],["Q","Q","👑:Queen"],["R","R","🐰:Rabbit"],["S","S","☀️:Sun"],["T","T","🌳:Tree"],
+["U","U","☂️:Umbrella"],["V","V","🚐:Van"],["W","W","🐳:Whale"],["X","X","🎹:Xylophone"],["Y","Y","🪀:Yo-yo"],["Z","Z","🦓:Zebra"]
+];
+[AR,EN].forEach(L=>L.forEach(x=>{x[2]=x[2].split(",").map(s=>s.split(":"))}));
+const NW=["صفر","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة"];
+const D=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const MODES=["balloons","stars","feed","treasure"];
+const PRAISE=["أحسنت يا نفيسة","ممتاز","برافو","رائع جدا"];
+
+/* ========== الصوت (Web Audio) ========== */
+let AC,muted=false,stars=0,tre=0,sec="ar",round=0,locked=false,cur=null,recent=[],lastSay=[],mode="balloons";
+const $=s=>document.querySelector(s);
+const r=n=>Math.floor(Math.random()*n);
+function ac(){try{AC=ACnew(window.AudioContextwindow.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}}
+function tone(f,d,t="sine",at=0,v=.15){
+  if(muted||!AC)return;
+  try{const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+at;
+    o.type=t;o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.02);
+    g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d+.05)}catch(e){}
+}
+const SFX={
+  start:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.28,"triangle",i*.12)),
+[11/30/2026 10:16 PM] . .: ok:()=>[659,784,988,1319,1568].forEach((f,i)=>tone(f,.3,"sine",i*.08,.2)),
+  no:()=>{tone(330,.25,"sine",0,.07);tone(262,.35,"sine",.18,.07)},
+  pop:()=>{tone(900,.07,"square",0,.05);tone(500,.1,"sine",.03,.1)}
+};
+/* مكان لربط ملفات صوتية لاحقا: ضع المسار هنا مثل {ok:"sounds/ok.mp3"} */
+const FILES={};
+function playFile(k){if(muted||!FILES[k])return false;try{new Audio(FILES[k]).play();return true}catch(e){return false}}
+
+/* ========== النطق ========== */
+function say(list){
+  lastSay=list;
+  if(muted||!("speechSynthesis" in window))return;
+  try{
+    speechSynthesis.cancel();
+    const vs=speechSynthesis.getVoices();
+    list.forEach(([t,l])=>{
+      const u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.85;u.pitch=1.15;
+      const v=vs.find(x=>x.lang.toLowerCase().replace("_","-").startsWith(l.slice(0,2)));
+      if(v)u.voice=v;
+      u.onerror=()=>{};
+      speechSynthesis.speak(u);
+    });
+  }catch(e){}
+}
+function mute(){
+  muted=!muted;
+  document.querySelectorAll(".mu").forEach(b=>b.textContent=muted?"🔇":"🔊");
+  if(muted){try{speechSynthesis.cancel()}catch(e){}}
+}
+
+/* ========== التنقل ========== */
+function go(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id))}
+$("#startBtn").onclick=()=>{
+  ac();SFX.start();
+  say([["أهلا بك! أنا نفيسة. هيا نتعلم معا","ar"]]);
+  setTimeout(()=>go("menu"),1800);
+};
+
+/* ========== شاشة التعلّم ========== */
+function openLearn(l){
+  sec=l;const L=l==="ar"?AR:EN,g=$("#grid");
+  g.innerHTML="";$("#panel").innerHTML='<div class="big-l">'+(l==="ar"?"أ":"A")+'</div>';
+  L.forEach((x,i)=>{const b=document.createElement("button");b.textContent=x[0];b.onclick=()=>showL(i,b);g.appendChild(b)});
+  go("learn");showL(0,g.children[0]);
+}
+function showL(i,b){
+  SFX.pop();
+  document.querySelectorAll("#grid button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
+  const L=sec==="ar"?AR:EN,x=L[i],lg=sec==="ar"?"ar":"en-US",p=$("#panel");
+  p.innerHTML='<div class="big-l">'+x[0]+'</div>';
+  x[2].forEach(w=>{
+    const d=document.createElement("div");d.className="w";d.innerHTML="<b>"+w[0]+"</b>"+w[1];
+    d.onclick=()=>{SFX.pop();say([[w[1],lg]])};p.appendChild(d);
+  });
+  say([[sec==="ar"?"حرف "+x[1]:x[1],sec==="ar"?"ar":"en-US"],...x[2].map(w=>[w[1],lg])]);
+}
+
+/* ========== توليد الأسئلة ========== */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=r(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function mk(){
+  if(sec==="n"){
+    const sub=r(2);let a,b,ans;
+    if(!sub){a=r(6);b=r(6);ans=a+b}else{a=r(11);b=r(a+1);ans=a-b}
+    const set=new Set([ans]);while(set.size<3)set.add(r(11));
+    const e=["🍎","🐥","⭐","🎈","🍓","🐟"][r(6)];
+    return{id:"n"+a+sub+b,
+      vis:(a?e.repeat(a):"0️⃣")+" "+(sub?"➖":"➕")+" "+(b?e.repeat(b):"0️⃣"),
+      txt:D(a)+(sub?" − ":" + ")+D(b)+" = ؟",
+      say:[[NW[a]+(sub?" ناقص ":" زائد ")+NW[b]+" يساوي كم؟","ar"]],
+      opts:shuffle([...set].map(n=>({l:D(n),ok:n===ans})))};
+  }
+  const L=sec==="ar"?AR:EN,li=r(L.length),w=L[li][2][r(L[li][2].length)];
+  const set=new Set([li]);while(set.size<(r(2)?3:4))set.add(r(L.length));
+  return{id:sec+li+w[1],vis:w[0],
+    txt:sec==="ar"?"ما أول حرف في كلمة: "+w[1]:w[1]+" — ما أول حرف؟",
+    say:sec==="ar"?[["ما أول حرف في كلمة "+w[1],"ar"]]:[[w[1],"en-US"],["ما أول حرف؟","ar"]],
+    opts:shuffle([...set].map(i=>({l:L[i][0],ok:i===li})))};
+}
+function gen(){let q;for(let k=0;k<30;k++){q=mk();if(!recent.includes(q.id))break}
+  recent.push(q.id);recent=recent.slice(-6);return q}
+
+/* ========== اللعب ========== */
+function startPlay(s){
+  ac();sec=s;round=0;recent=[];stars=0;tre=0;
+  $("#sS").textContent=D(0);$("#sT").textContent=D(0);go("play");next();
+}
+function next(){
+  if(round>=10)return end();
+  locked=false;cur=gen();mode=MODES[round%4];
+  $("#vis").textContent=cur.vis;$("#txt").textContent=cur.txt;
+[11/30/2026 10:16 PM] . .: const c=$("#choices");c.className=mode;c.innerHTML="";
+  cur.opts.forEach(o=>{
+    const d=document.createElement("div");d.className="ch";d.textContent=o.l;
+    d.onclick=()=>pick(d,o);c.appendChild(d);
+  });
+  $("#pb").style.width=(round*10)+"%";round++;
+  say(cur.say);
+}
+function nafAnim(id,cls,ms){
+  const n=$(id);n.classList.remove("jump","shake");void n.offsetWidth;n.classList.add(cls);
+  setTimeout(()=>n.classList.remove(cls),ms);
+}
+function burst(id){
+  const b=$(id).getBoundingClientRect();
+  for(let i=0;i<10;i++){
+    const s=document.createElement("span");s.className="sp";s.textContent=["⭐","✨","🌟"][r(3)];
+    s.style.left=(b.left+b.width/2)+"px";s.style.top=(b.top+b.height*.3)+"px";
+    s.style.setProperty("--x",(r(300)-150)+"px");s.style.setProperty("--y",(-r(220)-30)+"px");
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1100);
+  }
+}
+function pick(el,o){
+  if(locked)return;
+  if(!playFile("pop"))SFX.pop();
+  if(!o.ok){
+    SFX.no();el.classList.add("off");nafAnim("#naf2","shake",600);
+    say([["حاول مرة أخرى","ar"]]);return;
+  }
+  locked=true;stars++;$("#sS").textContent=D(stars);
+  setTimeout(()=>{if(!playFile("ok"))SFX.ok()},120);
+  if(mode==="treasure"){el.textContent="💎";tre++;$("#sT").textContent=D(tre);el.style.transform="scale(1.3)"}
+  else if(mode==="feed"){
+    const a=el.getBoundingClientRect(),b=$("#naf2").getBoundingClientRect();
+    el.style.transition="transform .7s ease-in,opacity .7s";
+    el.style.transform="translate("+(b.left+b.width/2-a.left-a.width/2)+"px,"+(b.top+b.height*.3-a.top-a.height/2)+"px) scale(.2)";
+    el.style.opacity=0;
+  }else el.classList.add("pop");
+  nafAnim("#naf2","jump",800);burst("#naf2");
+  document.querySelectorAll("#choices .ch").forEach(x=>{if(x!==el)x.classList.add("off")});
+  setTimeout(()=>say([[PRAISE[r(PRAISE.length)],"ar"]]),500);
+  setTimeout(next,1900);
+}
+function end(){
+  $("#pb").style.width="100%";
+  $("#endTxt").textContent="جمعتِ "+D(stars)+" نجمة و "+D(tre)+" كنز";
+  go("end");nafAnim("#naf3","jump",800);SFX.ok();
+  setTimeout(()=>{burst("#naf3");SFX.ok()},400);
+  say([["أحسنت يا بطلة! لقد أنهيت اللعبة","ar"]]);
+}
+if("speechSynthesis" in window){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}}
+</script>
+</body>
+</html>
