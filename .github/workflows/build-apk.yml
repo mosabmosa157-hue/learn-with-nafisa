@@ -16,7 +16,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -26,11 +26,15 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          build-tools-version: '34.0.0'
+          platform-version: '34'
 
       - name: Initialize Capacitor and Android project
         run: |
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "Learn with Nafisa" com.mosaab.learnwithnafisa --web-dir www
           npx cap add android
           npx cap sync android
 
